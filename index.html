@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#55351f">
+<title>Asli Baltina Business App</title>
+<style>
+:root{--brown:#55351f;--gold:#c99a43;--cream:#fff8eb;--white:#fff;--green:#28784c;--red:#b43d32}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5efe5;color:#352719}
+header{background:var(--brown);color:white;padding:20px 16px;border-bottom:4px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#402717;display:grid;place-items:center;font-weight:bold;font-size:20px}
+header h2{margin:0;font-size:20px}
+header small{color:#f2d9a7}
+nav{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #0001}
+nav button{border:0;background:white;padding:14px 13px;color:#65472c;font-weight:bold;white-space:nowrap}
+nav button.active{color:#9b681a;border-bottom:3px solid var(--gold)}
+main{padding:15px;max-width:900px;margin:auto}
+.page{display:none}.page.active{display:block}
+h3{color:var(--brown);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 8px #0000000b}
+.card small{color:#806d5b}
+.number{font-size:22px;font-weight:bold;color:var(--brown);margin-top:8px}
+.gold{color:#a87520}.green{color:var(--green)}.red{color:var(--red)}
+.panel{background:white;padding:15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #0000000b}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #d8c8b3;border-radius:8px;font-size:15px;background:#fff}
+label{font-size:13px;font-weight:bold;color:#62452c}
+.action{border:0;border-radius:8px;background:var(--brown);color:white;padding:12px 16px;font-weight:bold;width:100%;font-size:15px}
+.action.goldbtn{background:var(--gold);color:#382516}
+.action.redbtn{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #eee}
+th{color:#80613b;background:#fff8eb}
+.tablewrap{overflow-x:auto}
+.empty{text-align:center;padding:20px;color:#968675}
+footer{text-align:center;padding:25px;color:#8a7967;font-size:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">AB</div>
+  <div><h2>ASLI BALTINA</h2><small>Spice Business Management</small></div>
+ </div>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Mana</button>
+ <button onclick="showPage('products',this)">Oomisha</button>
+ <button onclick="showPage('sales',this)">Gurgurtaa</button>
+ <button onclick="showPage('expenses',this)">Baasii</button>
+ <button onclick="showPage('reports',this)">Gabaasa</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+ <h3>Dashboard - Gabatee Hojii</h3>
+ <div class="cards">
+  <div class="card"><small>Oomishaalee</small><div class="number" id="productCount">0</div></div>
+  <div class="card"><small>Gurgurtaa waliigalaa</small><div class="number gold" id="salesTotal">0 ETB</div></div>
+  <div class="card"><small>Baasii waliigalaa</small><div class="number red" id="expenseTotal">0 ETB</div></div>
+  <div class="card"><small>Bu'aa (gurgurtaa - baasii)</small><div class="number green" id="profitTotal">0 ETB</div></div>
+ </div>
+ <div class="panel">
+  <h3>Haala hojii</h3>
+  <p>Kuusaa oomishaa: <b id="stockTotal">0</b> unit</p>
+  <p>Gurgurtaa har'aa: <b id="todaySales">0 ETB</b></p>
+  <p>Baasii har'aa: <b id="todayExpenses">0 ETB</b></p>
+ </div>
+ <div class="panel">
+  <h3>Oomisha kuusaa xiqqaa qabu</h3>
+  <div id="lowStock" class="empty">Oomishni hin jiru.</div>
+ </div>
+</section>
+
+<section id="products" class="page">
+ <h3>Oomisha Kuusaa Galmeessi</h3>
+ <div class="panel">
+  <label>Maqaa oomishaa</label><input id="pname" placeholder="Fakkeenya: Berbere">
+  <div class="row">
+   <div><label>Baay'ina (unit)</label><input id="pqty" type="number" min="0" placeholder="0"></div>
+   <div><label>Gatii bitannaa / unit (ETB)</label><input id="pcost" type="number" min="0" placeholder="0"></div>
+  </div>
+  <label>Gatii gurgurtaa / unit (ETB)</label><input id="pprice" type="number" min="0" placeholder="0">
+  <button class="action" onclick="addProduct()">+ Oomisha Galmeessi</button>
+ </div>
+ <div class="panel">
+  <h3>Tarree Oomishaa</h3>
+  <div class="tablewrap"><table><thead><tr><th>Maqaa</th><th>Kuusaa</th><th>Gatii</th><th>Haqi</th></tr></thead><tbody id="productRows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="sales" class="page">
+ <h3>Gurgurtaa Galmeessi</h3>
+ <div class="panel">
+  <label>Oomisha filadhu</label><select id="saleProduct"></select>
+  <label>Baay'ina gurgurame</label><input id="saleQty" type="number" min="1" placeholder="1">
+  <label>Gatii gurgurtaa / unit (ETB)</label><input id="salePrice" type="number" min="0" placeholder="Gatiin oomishaa ni mul'ata">
+  <button class="action" onclick="addSale()">Gurgurtaa Galmeessi</button>
+ </div>
+ <div class="panel">
+  <h3>Seenaa Gurgurtaa</h3>
+  <div class="tablewrap"><table><thead><tr><th>Guyyaa</th><th>Oomisha</th><th>Baay'ina</th><th>Waliigala</th></tr></thead><tbody id="saleRows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="expenses" class="page">
+ <h3>Baasii Galmeessi</h3>
+ <div class="panel">
+  <label>Sababa baasii</label><input id="expenseName" placeholder="Fakkeenya: Geejjiba">
+  <label>Hamma baasii (ETB)</label><input id="expenseAmount" type="number" min="0" placeholder="0">
+  <button class="action" onclick="addExpense()">Baasii Galmeessi</button>
+ </div>
+ <div class="panel">
+  <h3>Seenaa Baasii</h3>
+  <div class="tablewrap"><table><thead><tr><th>Guyyaa</th><th>Sababa</th><th>Hamma (ETB)</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <h3>Gabaasa Daldalaa</h3>
+ <div class="panel">
+  <p>Gurgurtaa waliigalaa: <b id="rSales">0 ETB</b></p>
+  <p>Baasii waliigalaa: <b id="rExpenses">0 ETB</b></p>
+  <hr>
+  <p>Bu'aa tilmaamaa: <b class="green" id="rProfit">0 ETB</b></p>
+  <p>Baay'ina oomisha kuusaa: <b id="rStock">0</b></p>
+  <button class="action goldbtn" onclick="window.print()">Gabaasa Maxxansi / PDF</button>
+ </div>
+ <div class="panel">
+  <h3>Daataa kee buufadhu</h3>
+  <button class="action" onclick="exportData()">Backup buufadhu (JSON)</button>
+  <p style="font-size:12px;color:#806d5b">Daataa kee bilbila kana keessatti kuufama. Backup yeroo yeroon buufadhu.</p>
+ </div>
+</section>
+</main>
+<footer>ASLI BALTINA · Authentic Ethiopian Spices</footer>
+
+<script>
+const KEY='asli_baltina_business_v1';
+let db={products:[],sales:[],expenses:[]};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function money(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' ETB'}
+function dateNow(){return new Date().toLocaleDateString()}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');render();
+}
+function addProduct(){
+ let name=document.getElementById('pname').value.trim();
+ let qty=Number(document.getElementById('pqty').value);
+ let cost=Number(document.getElementById('pcost').value);
+ let price=Number(document.getElementById('pprice').value);
+ if(!name||qty<0||!Number.isFinite(qty)||cost<0||price<=0){alert('Maaloo odeeffannoo sirrii guuti.');return}
+ db.products.push({id:Date.now(),name,qty,cost,price});
+ ['pname','pqty','pcost','pprice'].forEach(x=>document.getElementById(x).value='');
+ save();alert('Oomishni galmaaʼeera.');
+}
+function deleteProduct(id){
+ if(!confirm('Oomisha kana haquu barbaaddaa?'))return;
+ db.products=db.products.filter(p=>p.id!==id);save();
+}
+function addSale(){
+ let id=Number(document.getElementById('saleProduct').value);
+ let p=db.products.find(x=>x.id===id);
+ let qty=Number(document.getElementById('saleQty').value);
+ let price=Number(document.getElementById('salePrice').value);
+ if(!p||qty<=0||qty>p.qty||price<=0){alert('Oomisha, baay’ina fi gatii sirrii galchi. Kuusaa ilaali.');return}
+ p.qty-=qty;
+ db.sales.push({date:dateNow(),day:new Date().toDateString(),name:p.name,qty,price,total:qty*price});
+ document.getElementById('saleQty').value='';
+ document.getElementById('salePrice').value='';
+ save();alert('Gurgurtaan galmaaʼeera.');
+}
+function addExpense(){
+ let name=document.getElementById('expenseName').value.trim();
+ let amount=Number(document.getElementById('expenseAmount').value);
+ if(!name||amount<=0){alert('Sababa fi hamma baasii sirriitti galchi.');return}
+ db.expenses.push({date:dateNow(),day:new Date().toDateString(),name,amount});
+ document.getElementById('expenseName').value='';
+ document.getElementById('expenseAmount').value='';
+ save();alert('Baasii galmaaʼeera.');
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='asli-baltina-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function render(){
+ const sumSales=db.sales.reduce((a,x)=>a+x.total,0);
+ const sumExpenses=db.expenses.reduce((a,x)=>a+x.amount,0);
+ const stock=db.products.reduce((a,x)=>a+x.qty,0);
+ const today=new Date().toDateString();
+ const ts=db.sales.filter(x=>x.day===today).reduce((a,x)=>a+x.total,0);
+ const te=db.expenses.filter(x=>x.day===today).reduce((a,x)=>a+x.amount,0);
+ document.getElementById('productCount').textContent=db.products.length;
+ document.getElementById('salesTotal').textContent=money(sumSales);
+ document.getElementById('expenseTotal').textContent=money(sumExpenses);
+ document.getElementById('profitTotal').textContent=money(sumSales-sumExpenses);
+ document.getElementById('stockTotal').textContent=stock;
+ document.getElementById('todaySales').textContent=money(ts);
+ document.getElementById('todayExpenses').textContent=money(te);
+ document.getElementById('rSales').textContent=money(sumSales);
+ document.getElementById('rExpenses').textContent=money(sumExpenses);
+ document.getElementById('rProfit').textContent=money(sumSales-sumExpenses);
+ document.getElementById('rStock').textContent=stock;
+ document.getElementById('productRows').innerHTML=db.products.map(p=>
+ `<tr><td>${escapeHTML(p.name)}</td><td>${p.qty}</td><td>${money(p.price)}</td><td><button onclick="deleteProduct(${p.id})">X</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Oomishni hin galmoofne.</td></tr>';
+ document.getElementById('saleProduct').innerHTML='<option value="">Oomisha filadhu</option>'+db.products.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} (${p.qty} hafe)</option>`).join('');
+ document.getElementById('saleRows').innerHTML=db.sales.slice().reverse().map(s=>`<tr><td>${s.date}</td><td>${escapeHTML(s.name)}</td><td>${s.qty}</td><td>${money(s.total)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Gurgurtaan hin jiru.</td></tr>';
+ document.getElementById('expenseRows').innerHTML=db.expenses.slice().reverse().map(e=>`<tr><td>${e.date}</td><td>${escapeHTML(e.name)}</td><td>${money(e.amount)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Baasii hin jiru.</td></tr>';
+ const low=db.products.filter(p=>p.qty<=5);
+ document.getElementById('lowStock').innerHTML=low.length?low.map(p=>`<p>${escapeHTML(p.name)} — <b class="red">${p.qty} hafe</b></p>`).join(''):'Oomishni kuusaa xiqqaa qabu hin jiru.';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body>
+</html>
